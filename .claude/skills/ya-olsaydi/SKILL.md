@@ -24,8 +24,9 @@ ve ses mikslemesi için `.claude/skills/cizgi-short/SKILL.md` geçerlidir. Burad
   Fikir bulunca parmağını kaldırır (`fx: idea`). İmza aksesuarı büyüteç.
 - **Konuşmaz.** Bütün hikâyeyi anlatıcı anlatır. Karakterler sadece mimik ve jestle tepki verir
   (`talk: 0`). Konuşma balonu yok.
-- **Anlatıcı sesi (2026-11-23'ten itibaren):** Speko üzerinden xAI **Cosmo** (`voice: "cosmo"`, sağlayıcı `xai`).
-  Canlı, samimi erkek ses; Türkçe telaffuzu doğrulandı. ElevenLabs KULLANILMAZ (bulut görevlerinde indirilemiyor).
+- **Anlatıcı sesi (2026-11-30'dan itibaren, kullanıcı seçimi):** Speko üzerinden Soniox **Nina** (`voice: "Nina"`,
+  sağlayıcı `soniox`). Canlı, genç, enerjik ses; Türkçe telaffuzu doğrulandı. Önceki ses Cosmo artık yedek.
+  ElevenLabs KULLANILMAZ (bulut görevlerinde indirilemiyor).
   Sıcak, enerjik, İstanbul Türkçesi. Her bölümde aynı ses.
 - **Görsel stil:** Düz 2D karakterler, boyalı dokulu 3D dünya (cizgi-short'un varsayılanı).
   Beyaz yuvarlak yüzler kanalın imzası: yan karakterlere de `skin: "#ffffff"` ver.
@@ -65,18 +66,18 @@ Türkçede ~2,6 kelime/sn: 30 sn ≈ 75 kelime, 45 sn ≈ 115, 60 sn ≈ 155.
 Kullanıcıya gönder: kopyalanabilir senaryo, kelime sayısı, tahmini süre ve tek paragraf
 görsel plan. Onay ya da düzeltme bekle. Bu, akıştaki son onay noktası.
 
-## Aşama 3: Seslendirme (Speko · xAI Cosmo)
+## Aşama 3: Seslendirme (Speko · Soniox Nina)
 
 Onaydan sonra Speko `audio_synthesize` ile seslendir:
 ```json
-{"text": "<etiketsiz senaryo>", "intent": {"language": "tr"}, "voice": "cosmo",
- "constraints": {"allowedProviders": {"tts": ["xai"]}}}
+{"text": "<etiketsiz senaryo>", "intent": {"language": "tr"}, "voice": "Nina",
+ "constraints": {"allowedProviders": {"tts": ["soniox"]}}}
 ```
 - Sonuç büyükse araç sesi bir `.wav` dosyasına kaydeder ve yolunu yazar ("Binary content (audio/wav) saved to ...");
   o dosyayı `work/voice.wav` olarak kopyala (ya da sonuçtaki imzalı `url`'den 15 dk içinde indir).
 - Tek üretim yap, aynı metni tekrar üretme. `script.txt` etiketsiz düz metin olmalı (ses etiketleri yok).
-- Cosmo hızlı konuşur (~180 kelime/dk): 30-45 sn için 85-125 kelime yaz.
-- Cosmo hata verirse yedek: aynı gövde, `"voice": "91e91d74-8eb4-43cd-97d3-7466c21db00d"`, sağlayıcı `cartesia` (Aykut).
+- Nina hızlı konuşur (~150-160 kelime/dk): 30-45 sn için 80-115 kelime yaz. Tek çağrı en fazla 5.000 bayt metin alır.
+- Nina hata verirse yedek: aynı gövde, `"voice": "cosmo"`, sağlayıcı `xai` (Cosmo).
 - Speko bakiyesi `credits_balance_get` ile görülebilir; $0,50'nin altındaysa özette kullanıcıyı uyar.
 - Kullanıcı kendi sesini yüklerse Speko'yu atla.
 
